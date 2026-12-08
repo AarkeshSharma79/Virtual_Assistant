@@ -166,6 +166,12 @@ GEMINI_API_KEY=<your_gemini_api_key>
 GEMINI_API_URL=https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=<your_gemini_api_key>
 ```
 
+For production frontend builds (e.g. Render Static Site), set `frontend/.env` or your hosting environment variable:
+
+```env
+VITE_SERVER_URL=https://your-backend-url.onrender.com
+```
+
 ---
 
 ## Local Setup & Running
