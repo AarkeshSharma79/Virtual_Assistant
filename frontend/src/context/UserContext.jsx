@@ -2,7 +2,10 @@ import axios from 'axios'
 import React, { createContext, useEffect, useState } from 'react'
 export const userDataContext=createContext()
 function UserContext({children}) {
-    const serverUrl=(import.meta.env.VITE_SERVER_URL || "http://localhost:8000").replace(/\/+$/, "")
+    const defaultServerUrl = import.meta.env.PROD
+        ? "https://virtual-assistant-backend-s5ks.onrender.com"
+        : "http://localhost:8000"
+    const serverUrl=(import.meta.env.VITE_SERVER_URL || defaultServerUrl).replace(/\/+$/, "")
     const [userData,setUserData]=useState(null)
     const [frontendImage,setFrontendImage]=useState(null)
      const [backendImage,setBackendImage]=useState(null)

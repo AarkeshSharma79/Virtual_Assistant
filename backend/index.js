@@ -13,10 +13,16 @@ const app = express()
 app.set("trust proxy", 1)
 app.use(morgan("dev"))
 
-const allowedOrigins = (process.env.FRONTEND_URL || "http://localhost:5173")
+const envOrigins = (process.env.FRONTEND_URL || "")
     .split(",")
     .map((origin) => origin.trim().replace(/\/+$/, ""))
     .filter(Boolean)
+
+const allowedOrigins = Array.from(new Set([
+    ...envOrigins,
+    "https://virtual-assistant-frontend-9mna.onrender.com",
+    "http://localhost:5173"
+]))
 
 app.use(cors({
     origin: (origin, callback) => {
