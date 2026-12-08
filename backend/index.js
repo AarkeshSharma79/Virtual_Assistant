@@ -12,7 +12,7 @@ import morgan from "morgan"
 const app = express()
 app.use(morgan("dev"))
 app.use(cors({
-    origin: "http://localhost:5173",
+    origin: "https://virtual-assistant-frontend-9mna.onrender.com",
     credentials: true
 }))
 const port = process.env.PORT || 5000
